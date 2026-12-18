@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Photo Gallery | Portfolio</title>
+    <link rel="stylesheet" href="gallery.css" />
+    <!-- Font Awesome for UI Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Gallery Container -->
+    <main class="gallery-wrapper">
+      <!-- Gallery Header -->
+      <header class="gallery-header">
+        <span class="sub-title">Visual Portfolio</span>
+        <h1>Captured Moments</h1>
+        <p>
+          A curated collection of matchday action, training ground focus, and
+          behind-the-scenes glimpses.
+        </p>
+      </header>
+
+      <!-- Category Filters -->
+      <div class="filter-container">
+        <button class="filter-btn active" data-filter="all">All Photos</button>
+        <button class="filter-btn" data-filter="matchday">Matchday</button>
+        <button class="filter-btn" data-filter="training">Training</button>
+        <button class="filter-btn" data-filter="lifestyle">Lifestyle</button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <section class="gallery-grid">
+        <!-- Item 1 (Matchday / Tall) -->
+        <div class="gallery-card tall matchday">
+          <img
+            src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&q=80&w=600"
+            alt="Striking the ball"
+          />
+          <div class="card-overlay">
+            <div class="overlay-content">
+              <h3>Matchday Focus</h3>
+              <p>Stretching the defense</p>
+              <a href="#" class="view-btn"><i class="fas fa-expand"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2 (Training / Wide) -->
+        <div class="gallery-card wide training">
+          <img
+            src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&q=80&w=800"
+            alt="Running drills"
+          />
+          <div class="card-overlay">
+            <div class="overlay-content">
+              <h3>Preparation</h3>
+              <p>Morning sprint intervals</p>
+              <a href="#" class="view-btn"><i class="fas fa-expand"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3 (Lifestyle) -->
+        <div class="gallery-card lifestyle">
+          <img
+            src="https://images.unsplash.com/photo-1510566337590-2fc1f21d0fea?auto=format&fit=crop&q=80&w=600"
+            alt="Suit and tie look"
+          />
+          <div class="card-overlay">
+            <div class="overlay-content">
+              <h3>Off The Pitch</h3>
+              <p>Annual Awards Gala</p>
+              <a href="#" class="view-btn"><i class="fas fa-expand"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 4 (Matchday) -->
+        <div class="gallery-card matchday">
+          <img
+            src="https://images.unsplash.com/photo-1518063319789-7217e6706b04?auto=format&fit=crop&q=80&w=600"
+            alt="Challenger tackle"
+          />
+          <div class="card-overlay">
+            <div class="overlay-content">
+              <h3>High Stakes</h3>
+              <p>Derby Day pressure</p>
+              <a href="#" class="view-btn"><i class="fas fa-expand"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 5 (Training / Tall) -->
+        <div class="gallery-card tall training">
+          <img
+            src="https://images.unsplash.com/photo-1526232761682-d26e4f9c63ef?auto=format&fit=crop&q=80&w=600"
+            alt="Gym session"
+          />
+          <div class="card-overlay">
+            <div class="overlay-content">
+              <h3>Gym Focus</h3>
+              <p>Strength and conditioning</p>
+              <a href="#" class="view-btn"><i class="fas fa-expand"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 6 (Matchday / Wide) -->
+        <div class="gallery-card wide matchday">
+          <img
+            src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&q=80&w=800"
+            alt="Celebrating under stadium lights"
+          />
+          <div class="card-overlay">
+            <div class="overlay-content">
+              <h3>Pure Emotion</h3>
+              <p>90th-minute match winner</p>
+              <a href="#" class="view-btn"><i class="fas fa-expand"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 7 (Lifestyle) -->
+        <div class="gallery-card lifestyle">
+          <img
+            src="https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&q=80&w=600"
+            alt="Autograph signing"
+          />
+          <div class="card-overlay">
+            <div class="overlay-content">
+              <h3>The Fans</h3>
+              <p>Connecting after training</p>
+              <a href="#" class="view-btn"><i class="fas fa-expand"></i></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Basic JS for Category Filtering -->
+    <script>
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const galleryCards = document.querySelectorAll(".gallery-card");
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          // Remove active class from other buttons
+          filterButtons.forEach((btn) => btn.classList.remove("active"));
+          button.classList.add("active");
+
+          const filterValue = button.getAttribute("data-filter");
+
+          galleryCards.forEach((card) => {
+            if (filterValue === "all" || card.classList.contains(filterValue)) {
+              card.style.display = "block";
+              // Small timeout to trigger scale-in transitions smoothly
+              setTimeout(() => (card.style.opacity = "1"), 50);
+            } else {
+              card.style.opacity = "0";
+              setTimeout(() => (card.style.display = "none"), 300);
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

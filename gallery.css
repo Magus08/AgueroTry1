@@ -1,0 +1,231 @@
+/* --- Imports & Variables --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --primary-purple: #7b2cbf;
+    --hover-purple: #9d4edd;
+    --dark-bg: #0b090a;
+    --card-bg: #161a1d;
+    --text-white: #f5f3f4;
+    --text-muted: #b1a7a6;
+    --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* --- Document Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-white);
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+/* --- Wrapper Container --- */
+.gallery-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- Header Styling --- */
+.gallery-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.gallery-header .sub-title {
+    color: var(--primary-purple);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 3px;
+    display: inline-block;
+    margin-bottom: 8px;
+}
+
+.gallery-header h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.gallery-header p {
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* --- Category Filters --- */
+.filter-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background-color: var(--card-bg);
+    color: var(--text-muted);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.filter-btn:hover, 
+.filter-btn.active {
+    background-color: var(--primary-purple);
+    color: var(--text-white);
+    border-color: var(--primary-purple);
+    box-shadow: 0 4px 15px rgba(123, 44, 191, 0.4);
+}
+
+/* --- Grid System (Using CSS Grid Grid-Auto-Flow) --- */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-auto-rows: 280px;
+    grid-auto-flow: dense; /* Dynamically packs layout sizes */
+    gap: 20px;
+}
+
+/* --- Gallery Cards --- */
+.gallery-card {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: var(--card-bg);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    transition: var(--transition);
+}
+
+/* Feature Sizing Classes */
+.gallery-card.tall {
+    grid-row: span 2;
+}
+
+.gallery-card.wide {
+    grid-column: span 2;
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+/* --- Card Overlay Elements --- */
+.card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(11, 9, 10, 0.95) 10%, rgba(123, 44, 191, 0.4) 100%);
+    display: flex;
+    align-items: flex-end;
+    padding: 25px;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.overlay-content {
+    transform: translateY(20px);
+    transition: var(--transition);
+    width: 100%;
+}
+
+.overlay-content h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-white);
+    margin-bottom: 5px;
+}
+
+.overlay-content p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+}
+
+.view-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--primary-purple);
+    color: var(--text-white);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.view-btn:hover {
+    background-color: var(--hover-purple);
+    transform: scale(1.1);
+}
+
+/* --- Hover Interactivity --- */
+.gallery-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(123, 44, 191, 0.2);
+}
+
+.gallery-card:hover img {
+    transform: scale(1.08);
+}
+
+.gallery-card:hover .card-overlay {
+    opacity: 1;
+}
+
+.gallery-card:hover .overlay-content {
+    transform: translateY(0);
+}
+
+/* --- Responsive Adaptability --- */
+@media (max-width: 900px) {
+    /* Collapse widescreen sizing on smaller viewports */
+    .gallery-card.wide {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    .gallery-header h1 {
+        font-size: 2.2rem;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 250px;
+    }
+
+    /* Collapse all complex spans for standard mobile list cards */
+    .gallery-card.tall {
+        grid-row: span 1;
+    }
+
+    .gallery-card.wide {
+        grid-column: span 1;
+    }
+}
